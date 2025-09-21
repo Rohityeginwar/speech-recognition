@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="startSpeaking()">Start Speaking</button>
+    <button onclick="stopSpeaking()">Start Speaking</button>
+    <p id="SpeachedText"></p>
+
+    <script>
+        let recognition;
+        let finalText = "";
+        function startSpeaking(){
+            // const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.continuous = true;
+            recognition.interimResults = true ; 
+
+            recognition.onresult = (event) => {
+                let interim = "";
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    if (event.results[i].isFinal) {
+                    finalText += event.results[i][0].transcript + " ";
+                    } else {
+                    interim += event.results[i][0].transcript;
+                    }
+                }
+                document.getElementById('SpeachedText').innerText = finalText + interim;
+            };
+            recognition.start();
+        }
+
+        function stopSpeaking(){
+            if(recognition){
+                recognition.stop();
+            }
+             
+        }
+    </script>
+</body>
+</html>
